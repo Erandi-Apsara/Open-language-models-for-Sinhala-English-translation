@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinhala–English translation with LLMs, SLMs and VLMs</title>
+<meta name="claude:search" content="A research project page for a benchmark of open large, small and vision-language models on length-controlled Sinhala to English translation. Visitors read the overview, method, dataset summary, model list, metrics, prompt and example translations, and copy a citation. It looks like an academic project site with a light green header, dark green accents and Sinhala script examples.">
+<meta name="description" content="Benchmarking 29 open-weight large, small and vision-language models on length-controlled Sinhala–English translation of cultural, religious and Ayurvedic text.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1511);--alt:light-dark(#eef8f0,#13211a);--ink:light-dark(#13241b,#e8f3ec);--mute:light-dark(#4f6158,#a9bfb3);--line:light-dark(#dbe8df,#25392e);--mint:#b2f3b2;--green:#1d7a4c;--deep:#0f3d2a;--saffron:#f29d1f;--teal:light-dark(#0b5e55,#5cc4b4);--card:light-dark(#ffffff,#16261e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:19px}
+p{margin:0 0 1em}a{color:inherit}
+.si{font-family:"Noto Sans Sinhala",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(48px,7vw,88px) 0;scroll-margin-top:64px}
+.lede{color:var(--mute);max-width:68ch;font-size:17px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============================ NAV ============================ -->
+<style>
+nav{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff}
+nav .wrap{display:flex;gap:6px;align-items:center;min-height:56px;overflow-x:auto;white-space:nowrap}
+nav b{flex:none;font-family:"Inter Tight";margin-right:auto;padding-right:16px}
+nav a{flex:none;text-decoration:none;font-size:14.5px;padding:10px 10px;border-radius:8px;color:#d8f3e3}
+nav a:hover{background:#ffffff1a;color:#fff}
+@media(max-width:700px){nav b{display:none}}
+</style>
+<nav aria-label="Sections">
+  <div class="wrap">
+    <b>Sinhala MT Benchmark</b>
+    <a href="#overview">Overview</a>
+    <a href="#method">Method</a>
+    <a href="#dataset">Dataset</a>
+    <a href="#examples">Examples</a>
+    <a href="#models">Models</a>
+    <a href="#evaluation">Evaluation</a>
+    <a href="#release">Release</a>
+    <a href="#citation">Citation</a>
+  </div>
+</nav>
+
+<!-- ============================ HERO ============================ -->
+<style>
+.hero{background:var(--mint);color:#0f2a1c;padding:clamp(40px,6vw,80px) 0 clamp(48px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,4vw,48px)}
+.tag{display:inline-block;background:var(--saffron);color:#2a1300;font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(32px,4.6vw,58px);line-height:1.05;max-width:none}
+.hero .sub{font-size:18px;color:#24463a;max-width:80ch;margin-bottom:22px}
+.authors{font-size:15.5px;color:#0f2a1c;font-weight:600;margin-bottom:4px}
+.aff{font-size:14.5px;color:#2e5244;margin-bottom:26px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links .btn{color:#0f2a1c}
+.links .btn.main{background:var(--deep);color:#fff;border-color:var(--deep)}
+.links .soon{opacity:.75;cursor:default}
+.links small{font-weight:500;font-size:12.5px;opacity:.85}
+/* illustration */
+.fig{background:var(--deep);color:#fff;border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:0 30px 60px -30px #000a}
+.src{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.src div{border-radius:14px;padding:14px 16px}
+.src .txt{background:#ffffff14;border:1px solid #ffffff30}
+.src .img{background:#fff;color:#111;box-shadow:inset 0 0 0 1px #ddd}
+.src small{display:block;font-size:12.5px;opacity:.8;margin-bottom:6px}
+.src .si{font-size:clamp(22px,2.6vw,30px);line-height:1.3}
+.lanes{display:grid;gap:8px;margin:18px 0}
+.lane{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;background:#ffffff10;border-radius:12px;padding:9px 12px;font-size:14.5px}
+.lane b{font-family:"Inter Tight";color:var(--mint)}
+.lane span:last-child{color:#cfe9d9;font-size:13px}
+.out{background:var(--saffron);color:#2a1300;border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.out strong{font-family:"Inter Tight";font-size:clamp(20px,2.4vw,26px)}
+.out span{font-size:13.5px;font-weight:600}
+.fig .note{font-size:12.5px;color:#cfe9d9;margin:10px 0 0}
+.fig{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 24px;align-items:center}
+.fig .lanes{margin:0}
+.fig .out,.fig .note{grid-column:1/-1}
+.fig .note{margin:0}
+@media(max-width:900px){.fig{grid-template-columns:minmax(0,1fr)}}
+.byline{text-align:center;margin-bottom:26px}
+.byline .aff{margin-bottom:14px}
+.byline .aff:last-child{margin-bottom:0}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <!--<span class="tag">Research project · paper under review</span>-->
+      <h1>Large, small or seeing? Open language models for Sinhala–English translation</h1>
+      <p class="sub">A benchmark of 29 open-weight large, small and vision-language models translating Sinhala cultural, religious, historical and Ayurvedic text into English, with a target output length.</p>
+      <!-- EDIT: replace with your names and affiliation -->
+ <div class="byline">
+  <p class="authors">&bull; Apsara Wanigasekara &bull; Binusha Sandika</p>
+  <p class="aff">University of Ruhuna, Engineering Technology Department</p>
+  <p class="authors">&bull; Pubudu Sanjeewani</p>
+  <p class="aff">School of Computing Technologies, RMIT University, Melbourne, Victoria 3000, Australia</p>
+</div>
+      <div class="links">
+        <a class="btn main" href="#overview">Overview</a>
+        <span class="btn soon" title="Released after acceptance">Paper <small>after acceptance</small></span>
+        <span class="btn soon" title="Released after acceptance">Code <small>after acceptance</small></span>
+        <a class="btn" href="#examples">Dataset examples</a>
+        <a class="btn" href="#citation">Citation</a>
+      </div>
+    </div>
+
+    <figure class="fig" aria-label="One item translated by the three model groups">
+      <div class="src">
+        <div class="txt"><small>Sinhala as text (LLMs, SLMs)</small><span class="si">දළදා පෙරහැර</span></div>
+        <div class="img"><small>Sinhala as an image (VLMs)</small><span class="si">දළදා පෙරහැර</span></div>
+      </div>
+      <div class="lanes">
+        <div class="lane"><b>LLM</b><span>14 models, 3.8–13B, GPU</span><span>text in</span></div>
+        <div class="lane"><b>SLM</b><span>11 models, 0.5–4B, laptop</span><span>text in</span></div>
+        <div class="lane"><b>VLM</b><span>4 models, read the image</span><span>image in</span></div>
+      </div>
+      <div class="out"><strong>Tooth Relic Procession</strong><span>target: 22 characters</span></div>
+      <p class="note">One dataset item and its reference translation. Each model is asked for a translation of the reference's length.</p>
+    </figure>
+  </div>
+</header>
+
+<!-- ============================ KEY FIGURES ============================ -->
+<style>
+.figs{background:var(--deep);color:#fff}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.figs div{padding:22px 16px;border-left:1px solid #ffffff22}
+.figs div:first-child{border-left:0}
+.figs strong{display:block;font-family:"Inter Tight";font-size:clamp(28px,4vw,42px);color:var(--mint);line-height:1}
+.figs span{font-size:14px;color:#d3eedf}
+@media(max-width:640px){.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0}}
+</style>
+<div class="figs">
+  <div class="wrap">
+    <div><strong>29</strong><span>open-weight models</span></div>
+    <div><strong>3</strong><span>model groups: LLM, SLM, VLM</span></div>
+    <div><strong>4,284</strong><span>Sinhala items with references</span></div>
+    <div><strong>15+</strong><span>automatic metrics</span></div>
+  </div>
+</div>
+
+<!-- ============================ OVERVIEW ============================ -->
+<style>
+.ov{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+@media(max-width:900px){.ov{grid-template-columns:minmax(0,1fr)}}
+.hl{display:grid;gap:12px}
+.hl div{background:var(--alt);border-radius:14px;padding:16px 18px}
+.hl h3{margin-bottom:4px;font-size:17px}
+.hl p{margin:0;color:var(--mute);font-size:15px}
+.rq{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.rq li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}
+.rq b{font-family:"Inter Tight";color:var(--green)}
+@media(prefers-color-scheme:dark){.rq b{color:var(--mint)}}
+:root[data-theme=dark] .rq b{color:var(--mint)}:root[data-theme=light] .rq b{color:var(--green)}
+</style>
+<section id="overview">
+  <div class="wrap ov">
+    <div>
+      <h2>Overview</h2>
+      <p>Sinhala is a low-resource language for machine translation. Open-weight language models that run on local hardware could translate Sinhala text without paid services, which matters for schools, cultural institutions and anyone handling sensitive text. It is not yet known how translation quality depends on model size, on whether a model was trained on Sinhala, or on whether the source is given as text or as an image.</p>
+      <p>We evaluate 29 open models on one dataset of 4,284 Sinhala terms, phrases and sentences with English references. Large language models run on a GPU, small language models run on a laptop, and vision-language models read the Sinhala from a rendered image. Every prompt also asks for a translation of a target length, so the benchmark measures length control as well as quality.</p>
+      <ul class="rq">
+        <li><b>RQ1</b><span>How well do open LLMs translate Sinhala, and does training on Sinhala help?</span></li>
+        <li><b>RQ2</b><span>How much quality is lost with small models that run on a laptop?</span></li>
+        <li><b>RQ3</b><span>Can VLMs translate Sinhala from an image, and do they fail at reading or at translating?</span></li>
+        <li><b>RQ4</b><span>How closely do models follow a target output length?</span></li>
+        <li><b>RQ5</b><span>Do lexical, learned and reference-free metrics agree for Sinhala?</span></li>
+      </ul>
+    </div>
+    <div class="hl">
+      <h3>Highlights</h3>
+      <div><h3>Three model groups, one dataset</h3><p>14 LLMs, 11 SLMs and 4 VLMs translate exactly the same 4,284 items.</p></div>
+      <div><h3>Specialised Sinhala text</h3><p>Buddhist, historical, Ayurvedic, botanical and classical literary vocabulary, with names to transliterate.</p></div>
+      <div><h3>Reading versus translating</h3><p>VLMs also transcribe each image, scored by character error rate, to show where errors come from.</p></div>
+      <div><h3>Fully local, no paid APIs</h3><p>All models are free and open-weight, run in 4-bit on a Colab T4 GPU or a laptop.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ METHOD ============================ -->
+<style>
+#method{background:var(--alt)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:28px 0 36px;counter-reset:s}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.flow div::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--saffron);font-weight:700;z-index:1}
+.flow div:last-child::after{content:none}
+.flow b{display:block;font-family:"Inter Tight";font-size:16px;margin-bottom:4px}
+.flow span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.flow div::after{content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%)}}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.groups{grid-template-columns:minmax(0,1fr)}}
+.grp{background:var(--card);border-radius:16px;padding:20px;border-top:5px solid var(--c)}
+.grp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:12px 0 0;font-size:14.5px}
+.grp dt{color:var(--mute)}.grp dd{margin:0}
+pre.prompt{background:#10231a;color:#e8f3ec;border-radius:14px;padding:18px 20px;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:36px 0 10px;flex-wrap:wrap}
+.codehead h3{margin:0}
+.codehead .btn{min-height:40px;font-size:14px}
+</style>
+<section id="method">
+  <div class="wrap">
+    <h2>Method</h2>
+    <p class="lede">Every model gets the same items and the same instructions. Outputs are cleaned identically and scored with the same metrics, with bootstrap confidence intervals and paired significance tests.</p>
+    <div class="flow">
+      <div><b>Prepare</b><span>Clean, de-duplicate and categorise 4,284 Sinhala–English pairs; store reference lengths.</span></div>
+      <div><b>Prompt</b><span>One instruction with a target length; image input for VLMs.</span></div>
+      <div><b>Generate</b><span>Greedy decoding, seed 42, one attempt per item, per-item token limit.</span></div>
+      <div><b>Clean</b><span>Keep the first line; strip labels, quotes and reasoning blocks.</span></div>
+      <div><b>Evaluate</b><span>15+ metrics, length accuracy, OCR error, significance tests.</span></div>
+    </div>
+
+    <div class="groups">
+      <div class="grp" style="--c:var(--green)">
+        <h3>Large language models</h3>
+        <dl><dt>Models</dt><dd>14, from 3.8B to 13B</dd><dt>Input</dt><dd>Sinhala text</dd><dt>Runtime</dt><dd>Hugging Face transformers, NVIDIA T4</dd><dt>Precision</dt><dd>4-bit NF4</dd><dt>Length</dt><dd>exact character count</dd></dl>
+      </div>
+      <div class="grp" style="--c:var(--teal)">
+        <h3>Small language models</h3>
+        <dl><dt>Models</dt><dd>11, from 0.5B to 4B</dd><dt>Input</dt><dd>Sinhala text</dd><dt>Runtime</dt><dd>Ollama on a laptop</dd><dt>Precision</dt><dd>4-bit Q4_K_M</dd><dt>Length</dt><dd>exact character count</dd></dl>
+      </div>
+      <div class="grp" style="--c:var(--saffron)">
+        <h3>Vision-language models</h3>
+        <dl><dt>Models</dt><dd>4, from 4B to 11B</dd><dt>Input</dt><dd>Sinhala rendered as an image</dd><dt>Runtime</dt><dd>Ollama on a laptop CPU</dd><dt>Precision</dt><dd>4-bit Q4_K_M</dd><dt>Extra</dt><dd>transcription scored by CER</dd></dl>
+      </div>
+    </div>
+
+    <div class="codehead"><h3>Prompt (LLMs and SLMs)</h3><button class="btn" data-copy="prompt" type="button">Copy prompt</button></div>
+<pre class="prompt" id="prompt">You are an expert Sinhala-to-English translator.
+Translate the Sinhala text below into English.
+Rules:
+- Keep the original meaning, including cultural, historical, religious and Ayurvedic terms.
+- Transliterate proper names and Pali/Sanskrit titles into English letters.
+- Length: the translation must be exactly N characters long, counting every letter, space and punctuation mark.
+- Output ONLY the English translation on a single line: no notes, quotes or explanations.
+
+Sinhala text: &lt;Sinhala input&gt;</pre>
+    <p class="lede" style="margin-top:12px;font-size:15px">N is the length of the reference translation in characters, including spaces. Each model receives this text inside its own chat or instruction format; the two base models receive three fixed examples instead.</p>
+  </div>
+</section>
+
+<!-- ============================ DATASET ============================ -->
+<style>
+.ds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:900px){.ds{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:16px;margin-top:8px}
+.bar .top{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:6px}
+.bar .top b{font-family:"Inter Tight"}
+.track{height:16px;background:var(--alt);border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;background:var(--c)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mute);font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{background:var(--alt);border-radius:999px;padding:6px 12px;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section id="dataset">
+  <div class="wrap ds">
+    <div>
+      <h2>Dataset</h2>
+      <p class="lede">4,284 Sinhala items, each paired with an English reference translation, after removing empty rows and exact duplicates. Items are grouped by the number of Sinhala words.</p>
+      <div class="bars">
+        <div class="bar"><div class="top"><b>Terms</b><span>1 word · 1,891 items · 44.1%</span></div><div class="track"><i style="width:44.1%;--c:var(--green)"></i></div></div>
+        <div class="bar"><div class="top"><b>Phrases</b><span>2–4 words · 1,963 items · 45.8%</span></div><div class="track"><i style="width:45.8%;--c:var(--teal)"></i></div></div>
+        <div class="bar"><div class="top"><b>Sentences</b><span>5+ words · 430 items · 10.0%</span></div><div class="track"><i style="width:10%;--c:var(--saffron)"></i></div></div>
+      </div>
+      <div class="chips" aria-label="Domains covered">
+        <span>Buddhist terms</span><span>Kandyan history and offices</span><span>Ayurveda and medicine</span><span>Plants and animals</span><span>Classical poetry</span><span>Colloquial expressions</span>
+      </div>
+    </div>
+    <div>
+      <h3>Average length per item</h3>
+      <table class="stack">
+        <thead><tr><th>Category</th><th>Sinhala words</th><th>English words</th><th>English characters</th></tr></thead>
+        <tbody>
+          <tr><td>Terms</td><td>1.0</td><td>2.0</td><td>13.4</td></tr>
+          <tr><td>Phrases</td><td>2.3</td><td>3.1</td><td>18.5</td></tr>
+          <tr><td>Sentences</td><td>16.4</td><td>28.3</td><td>157.2</td></tr>
+          <tr><td><b>All</b></td><td><b>3.1</b></td><td><b>5.1</b></td><td><b>30.2</b></td></tr>
+        </tbody>
+      </table>
+      <p class="lede" style="font-size:15px;margin-top:14px">The median reference is 15 characters long, and 69% of references are 20 characters or shorter. The full dataset will be released when the study is complete; selected examples are shown below.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EXAMPLES ============================ -->
+<style>
+#examples{background:var(--alt)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 22px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.ex article{background:var(--card);border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
+.ex .si{font-size:21px;line-height:1.45}
+.ex .en{font-family:"Inter Tight";font-size:17px;font-weight:600}
+.ex .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--mute)}
+.ex .meta span{background:var(--alt);border-radius:999px;padding:3px 9px}
+.ex article.long{grid-column:1/-1}
+.ex article.long .si{font-size:18px}
+.ex article.long .en{font-weight:500;font-family:Inter;font-size:16px}
+</style>
+<section id="examples">
+  <div class="wrap">
+    <h2>Dataset examples</h2>
+    <p class="lede">A selection of items from the dataset with their reference translations. Character counts are the length targets given to the models.</p>
+    <div class="filters" role="group" aria-label="Filter examples">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="term" aria-pressed="false">Terms</button>
+      <button type="button" data-f="phrase" aria-pressed="false">Phrases</button>
+      <button type="button" data-f="sentence" aria-pressed="false">Sentences</button>
+    </div>
+    <div class="ex" id="ex"></div>
+  </div>
+</section>
+
+<!-- ============================ MODELS ============================ -->
+<style>
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:900px){.mods{grid-template-columns:minmax(0,1fr)}}
+.mods>div{border:1px solid var(--line);border-radius:16px;padding:20px;border-top:5px solid var(--c)}
+.mods ul{list-style:none;padding:0;margin:10px 0 0}
+.mods li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mods li:last-child{border:0}
+.mods li span{color:var(--mute);white-space:nowrap}
+.mods li em{font-style:normal;font-size:12px;font-weight:600;background:var(--saffron);color:#2a1300;border-radius:999px;padding:1px 8px;margin-left:6px}
+</style>
+<section id="models">
+  <div class="wrap">
+    <h2>Models</h2>
+    <p class="lede">All 29 models are free, open-weight checkpoints. Models tagged “Sinhala” list Sinhala among their stated training languages.</p>
+    <div class="mods" id="mods"></div>
+  </div>
+</section>
+
+<!-- ============================ EVALUATION ============================ -->
+<style>
+#evaluation{background:var(--alt)}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:24px}
+.mg div{background:var(--card);border-radius:16px;padding:18px 20px;border:1px solid var(--line)}
+.mg p{margin:0;color:var(--mute);font-size:15px}
+.res{margin-top:28px;background:var(--mint);color:#0f2a1c;border-radius:18px;padding:24px clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.res p{margin:0;color:#24463a}
+.res strong{font-family:"Inter Tight";font-size:22px;display:block;margin-bottom:4px;color:#0f2a1c}
+@media(max-width:700px){.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="evaluation">
+  <div class="wrap">
+    <h2>Evaluation</h2>
+    <p class="lede">Each output is compared with its English reference using the official implementation of every metric. Because most items are only one to four words long, models are ranked by COMET-22, with chrF and BLEURT as the other main metrics.</p>
+    <div class="mg">
+      <div><h3>Lexical overlap</h3><p>BLEU, spBLEU, chrF, chrF++, TER, METEOR, ROUGE-L</p></div>
+      <div><h3>Learned metrics</h3><p>COMET-22, BLEURT-20, BERTScore, SEScore</p></div>
+      <div><h3>Reference-free</h3><p>CometKiwi-22, judged from the Sinhala source and the output alone</p></div>
+      <div><h3>Similarity</h3><p>TF-IDF cosine, sentence-embedding cosine, LaBSE source–output similarity</p></div>
+      <div><h3>Length control</h3><p>Exact length match, share within ±5% and ±10%, length ratio</p></div>
+      <div><h3>Reading and efficiency</h3><p>OCR character error rate for VLMs; latency, tokens per second, memory</p></div>
+    </div>
+    <div class="res">
+      <div><strong>Results will be published with the paper</strong><p>Scores, rankings and per-category analysis will appear here after acceptance.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RELEASE ============================ -->
+<style>
+.rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+@media(max-width:900px){.rel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rel{grid-template-columns:minmax(0,1fr)}}
+.rel div{border:1px solid var(--line);border-radius:16px;padding:18px}
+.rel b{display:inline-block;font-size:13px;border-radius:999px;padding:3px 10px;margin-bottom:10px;background:var(--alt);color:var(--mute)}
+.rel .now b{background:var(--teal);color:#fff}
+.rel p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<section id="release">
+  <div class="wrap">
+    <h2>Release plan</h2>
+    <p class="lede">The study is under review. Materials will be released in stages.</p>
+    <div class="rel">
+      <div class="now"><b>Available now</b><h3>Dataset examples</h3><p>Selected items with references, shown above.</p></div>
+      <div><b>After acceptance</b><h3>Paper</h3><p>Full paper with all results and analysis.</p></div>
+      <div><b>After acceptance</b><h3>Code</h3><p>Notebooks and scripts for generation and evaluation, with prompts and model outputs.</p></div>
+      <div><b>When the study is complete</b><h3>Full dataset</h3><p>All 4,284 Sinhala–English pairs with length annotations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CITATION ============================ -->
+<style>
+#citation{background:var(--deep);color:#fff}
+#citation .lede{color:#cfe9d9}
+#citation .btn{color:#fff}
+#citation pre{background:#00000040;border-radius:14px;padding:18px 20px;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0;color:#e6f7ec}
+footer{background:var(--deep);color:#bfe3cf;font-size:14px;border-top:1px solid #ffffff22;padding:22px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<section id="citation">
+  <div class="wrap">
+    <div class="codehead" style="margin-top:0"><h2 style="margin:0">Citation</h2><button class="btn" data-copy="bib" type="button">Copy BibTeX</button></div>
+    <p class="lede">Citation details will be updated when the paper is published.</p>
+<pre id="bib">@article{sinhala_llm_vlm_slm_2026,
+  title   = {Large, Small or Seeing? Benchmarking Open Large, Small and
+             Vision-Language Models for Length-Controlled
+             Sinhala--English Translation},
+  author  = {Author names to be added},
+  journal = {Under review},
+  year    = {2026}
+}</pre>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>Hosted on GitHub Pages.</span>
+    <span>Code and data licences will be announced with the release.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const examples = [
+    {c:'term', si:'ධර්මය', en:'Dhamma', d:'Buddhism'},
+    {c:'term', si:'දළදාව', en:'Tooth Relic', d:'Buddhism'},
+    {c:'term', si:'අනගාරික', en:'Anagarika', d:'Buddhism'},
+    {c:'term', si:'හිධ්මා', en:'Hiccup', d:'Ayurveda'},
+    {c:'term', si:'පුවක්', en:'Areca-nut', d:'Plants'},
+    {c:'term', si:'කන්කුණා', en:'Sambar deer', d:'Animals'},
+    {c:'phrase', si:'දළදා පෙරහැර', en:'Tooth Relic Procession', d:'Culture'},
+    {c:'phrase', si:'හළු වඩන නිලමෙ', en:'Halu Wadana Nilame', d:'History'},
+    {c:'phrase', si:'රාජකාරී ශ්‍රම ක්‍රමය', en:'Duty labour system', d:'History'},
+    {c:'phrase', si:'පිත්ත දාහ', en:'Burning sensation due to Pitta dosha', d:'Ayurveda'},
+    {c:'phrase', si:'ස්නායු පද්ධතිය', en:'nervous system', d:'Medicine'},
+    {c:'phrase', si:'ඇස් කෙවෙනවා', en:'to sting of eyes', d:'Colloquial'},
+    {c:'sentence', si:'හත් දුරුත්ත / හත්දා දුරුත්ත', en:'the week-long rain of the month of Duruthu (January)', d:'Culture'},
+    {c:'sentence', si:'අසවා මකියන බස් අරතරයේ මුසවා බස් කීවා එක මුරයේ වසවා දෙව්ලොව යන මංතරයේ පැසවා මිස නාරී ගොර නිරයේ', en:'Listen with attention to what I have to say! If you utter a lie even once, it can block your way to heaven and will not set you free, until it has ripened into sufferings in the terrible hell.', d:'Classical poetry'}
+  ];
+  const names = {term:'Term', phrase:'Phrase', sentence:'Sentence'};
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const box = document.getElementById('ex');
+  const draw = f => {
+    box.innerHTML = examples.filter(e => f === 'all' || e.c === f).map(e =>
+      `<article class="${e.en.length > 60 ? 'long' : ''}">
+        <div class="si" lang="si">${esc(e.si)}</div>
+        <div class="en">${esc(e.en)}</div>
+        <div class="meta"><span>${names[e.c]}</span><span>${esc(e.d)}</span><span>${e.en.length} characters</span></div>
+      </article>`).join('');
+  };
+  draw('all');
+  document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    draw(b.dataset.f);
+  }));
+
+  const groups = [
+    {t:'Large language models (14)', c:'var(--green)', m:[
+      ['Qwen2.5-7B-Instruct','7.6B'],['Gemma-2-9B-it','9.2B'],['Llama-3.1-8B-Instruct','8.0B'],['Mistral-7B-Instruct-v0.3','7.2B'],
+      ['Llama-3-8B-Instruct','8.0B'],['Phi-3-mini','3.8B'],['Aya-23-8B','8.0B'],['Aya-101','12.9B',1],['MaLA-500','10B',1],
+      ['BLOOMZ-7.1B','7.1B'],['XGLM-7.5B','7.5B'],['Falcon-7B','7.0B'],['PolyLM-13B','13B'],['BigTranslate-13B','13B',1]]},
+    {t:'Small language models (11)', c:'var(--teal)', m:[
+      ['Qwen2.5-0.5B-Instruct','0.5B'],['Qwen2.5-1.5B-Instruct','1.5B'],['Qwen2.5-3B-Instruct','3.1B'],['Qwen3-1.7B','1.7B'],
+      ['Qwen3-4B-Instruct-2507','4.0B'],['Phi-4-mini','3.8B'],['SmolLM2-1.7B','1.7B'],['Gemma-3-1B-it','1.0B'],
+      ['Gemma-3-4B-it','4.3B'],['Llama-3.2-1B-Instruct','1.2B'],['Llama-3.2-3B-Instruct','3.2B']]},
+    {t:'Vision-language models (4)', c:'var(--saffron)', m:[
+      ['Qwen2.5-VL-7B-Instruct','8.3B'],['Gemma-3-4B-it','4.3B'],['Llama-3.2-11B-Vision','10.6B'],['LLaVA-1.6-Mistral-7B','7.6B']]}
+  ];
+  document.getElementById('mods').innerHTML = groups.map(g =>
+    `<div style="--c:${g.c}"><h3>${g.t}</h3><ul>${g.m.map(([n,p,s]) =>
+      `<li><b style="font-weight:500">${n}${s ? '<em>Sinhala</em>' : ''}</b><span>${p}</span></li>`).join('')}</ul></div>`).join('');
+
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const txt = document.getElementById(b.dataset.copy).textContent;
+    const old = b.textContent;
+    try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied'; }
+    catch (e) { b.textContent = 'Select and copy'; }
+    setTimeout(() => b.textContent = old, 1800);
+  }));
+}
+</script>
+</body>
+</html>
