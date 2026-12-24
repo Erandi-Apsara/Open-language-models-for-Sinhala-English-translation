@@ -49,6 +49,7 @@ nav a:hover{background:#ffffff1a;color:#fff}
     <a href="#models">Models</a>
     <a href="#evaluation">Evaluation</a>
     <a href="#release">Release</a>
+    <a href="#ethics">Ethics</a>
     <a href="#citation">Citation</a>
   </div>
 </nav>
@@ -149,7 +150,7 @@ nav a:hover{background:#ffffff1a;color:#fff}
   <div class="wrap">
     <div><strong>29</strong><span>open-weight models</span></div>
     <div><strong>3</strong><span>model groups: LLM, SLM, VLM</span></div>
-    <div><strong>4,284</strong><span>Sinhala items with references</span></div>
+    <div><strong>4,280</strong><span>Sinhala items with references</span></div>
     <div><strong>15+</strong><span>automatic metrics</span></div>
   </div>
 </div>
@@ -193,12 +194,13 @@ nav a:hover{background:#ffffff1a;color:#fff}
       <div><h3>Fully local, no paid APIs</h3><p>All models are free and open-weight, run in 4-bit on a Colab T4 GPU or a laptop.</p></div>
     </div>
   </div>
-  
-
-
-
-
-
+  <div class="wrap">
+    <figure class="cloud">
+      <img src="assets/llm-slm-vlm-word-cloud.webp" width="1800" height="1172" loading="lazy" decoding="async"
+           alt="Word cloud of key concepts for the three model groups: large language models (LLM), vision-language models (VLM) and small language models (SLM).">
+      <figcaption>Key concepts behind the three model groups studied: large language models (LLM), vision-language models (VLM) and small language models (SLM).</figcaption>
+    </figure>
+  </div>
 </section>
 
 <!-- ============================ WORD CLOUD ============================ -->
@@ -215,7 +217,7 @@ nav a:hover{background:#ffffff1a;color:#fff}
     <h2>Three kinds of language model</h2>
     <p class="lede">The study compares large language models, small language models and vision-language models. Each group brings its own ideas and trade-offs, from scaling and alignment to on-device efficiency and visual reading.</p>
     <figure>
-      <img src="images/llm-slm-vlm-word-cloud.webp" width="2048" height="1333" loading="lazy" decoding="async" alt="Word cloud of key concepts for large language models (LLM), vision-language models (VLM) and small language models (SLM)">
+      <img src="images/llm-slm-vlm-word-cloud.webp" width="2000" height="1302" loading="lazy" alt="Word cloud of key concepts for large language models (LLM), vision-language models (VLM) and small language models (SLM)">
       <figcaption>Key concepts associated with LLMs, VLMs and SLMs.</figcaption>
     </figure>
   </div>
@@ -426,6 +428,64 @@ th{font-weight:600;color:var(--mute);font-size:13.5px}
       <div><b>After acceptance</b><h3>Paper</h3><p>Full paper with all results and analysis.</p></div>
       <div><b>After acceptance</b><h3>Code</h3><p>Notebooks and scripts for generation and evaluation, with prompts and model outputs.</p></div>
       <div><b>When the study is complete</b><h3>Full dataset</h3><p>All 4,284 Sinhala–English pairs with length annotations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ETHICS ============================ -->
+<style>
+#ethics{background:var(--alt)}
+.eth{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:24px}
+.eth div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.eth h3{font-size:18px;margin-bottom:8px}
+.eth p{margin:0;color:var(--mute);font-size:15.5px}
+.eth a{color:var(--green);font-weight:600}
+@media(prefers-color-scheme:dark){.eth a{color:var(--mint)}}
+:root[data-theme=dark] .eth a{color:var(--mint)}:root[data-theme=light] .eth a{color:var(--green)}
+.srcs{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:24px}
+.srcs h3{font-size:18px;margin-bottom:6px}
+.srcs>p{margin:0 0 12px;color:var(--mute);font-size:15.5px}
+.srcs ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.srcs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px}
+.srcs li b{font-family:"Inter Tight";text-align:right}
+.srcs li i{grid-column:1/-1;display:block;height:8px;border-radius:999px;background:var(--green)}
+.srcs .tot{margin:12px 0 0;font-size:14px;color:var(--mute)}
+</style>
+<section id="ethics">
+  <div class="wrap">
+    <h2>Ethical statement</h2>
+    <p class="lede">This study is carried out for research and education. The points below set out where the data comes from, how it is used, how the models were run, and how the results should be read.</p>
+    <div class="srcs">
+      <h3>Sources of the data</h3>
+      <p>The dataset was compiled from 15 published documents, grouped here by kind. Each entry records its source document and where in it the entry was found.</p>
+      <ul><li><span>Ayurvedic glossaries, pharmacopoeia lists and herbal medicine lists</span><b>1,690</b><i style="width:100.0%"></i></li><li><span>Sri Lankan school textbooks </span><b>871</b><i style="width:51.5%"></i></li><li><span>Books on the Vedda community and Bintenne irrigation culture</span><b>577</b><i style="width:34.1%"></i></li><li><span>Trilingual word book</span><b>338</b><i style="width:20.0%"></i></li><li><span>Journal publications</span><b>252</b><i style="width:14.9%"></i></li><li><span>Classical poetry: Lowada Sangarawa and a prose-order (anvaya) </span><b>233</b><i style="width:13.8%"></i></li><li><span>Vedda word list</span><b>183</b><i style="width:10.8%"></i></li><li><span>Regional dialect and Kamath bhasha word lists</span><b>106</b><i style="width:6.3%"></i></li><li><span>Kandy Tooth Relic procession material</span><b>30</b><i style="width:1.8%"></i></li></ul>
+      <p class="tot">4,280 entries in total</p>
+    </div>
+    <div class="eth">
+      <div>
+        <h3>Copyright and fair use</h3>
+        <p>Section 11 of Sri Lanka's <a href="https://www.gov.lk/elaws/wordpress/wp-content/uploads/2015/03/IntellectualPropertyActNo.36of2003Sectionsr.pdf">Intellectual Property Act No. 36 of 2003</a> treats fair use of a work for purposes such as teaching, scholarship and research as no infringement of copyright. The material is used only for these purposes, and every source is acknowledged.</p>
+      </div>
+      <div>
+        <h3>How the English references were made</h3>
+        <p>For 3,703 entries (86.5%), the English translation is the one given in the source. The two books on the Vedda community and Bintenne culture give Sinhala meanings only, so for their 577 entries (13.5%) the English was sourced from separate published editions from the common Sinhala meaning. These entries are marked in the dataset so they can be checked and analysed separately.</p>
+      </div>
+      <div>
+        <h3>Vedda and regional language</h3>
+        <p>About 670 entries are in the Vedda language or the Bintenne dialect, and others come from Kamath bhasha and regional speech. They were taken from published word lists and books, not collected from speakers. We recognise them as the heritage of the communities that use them and present them with care.</p>
+      </div>
+      <div>
+        <h3>Personal information and data handling</h3>
+        <p>The dataset holds words, phrases and sentences with their translations; it contains no personal information, and no human participants took part. All 29 models are openly available and were used under their own licences, on our own computers or Google Colab. No commercial translation service or paid API received the data.</p>
+      </div>
+      <div>
+        <h3>Cultural content and responsible use</h3>
+        <p>Many items are Buddhist, historical and traditional terms, and we report where models distort culturally important meaning. Machine translations can be wrong; Ayurvedic and medical items are included for language research only and must not be used as medical advice or in place of expert translators.</p>
+      </div>
+      <div>
+        <h3>Release and transparency</h3>
+        <p>Only short examples are shown here. The full dataset will be released under an open licence for research and educational use once the study is complete, with its sources acknowledged. Our code, prompts and every model output will be released with the paper.</p>
+      </div>
     </div>
   </div>
 </section>
