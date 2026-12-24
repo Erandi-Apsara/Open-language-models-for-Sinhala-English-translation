@@ -443,6 +443,63 @@ th{font-weight:600;color:var(--mute);font-size:13.5px}
   </div>
 </section>
 
+<!-- ============================ DATASET BUILD (figures) ============================ -->
+<style>
+#build{padding-top:0}
+#build h3.sec{font-size:clamp(22px,3vw,28px);margin-bottom:8px}
+.fg{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2vw,22px)}
+.fg .pic{background:#fff;border-radius:12px;overflow:hidden}
+.fg img{display:block;width:100%;height:auto}
+.fg figcaption{margin-top:14px;font-size:15px;color:var(--mute)}
+.fg figcaption b{color:var(--ink);font-family:"Inter Tight"}
+.f1{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start;margin-top:22px}
+@media(max-width:900px){.f1{grid-template-columns:minmax(0,1fr)}}
+.obs h4{font-family:"Inter Tight";font-size:17px;margin:0 0 10px}
+.obs ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.obs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:9px 12px;background:var(--alt);border-radius:10px;font-size:15px}
+.obs li b{font-family:"Inter Tight";color:var(--green);white-space:nowrap}
+@media(prefers-color-scheme:dark){.obs li b{color:var(--mint)}}
+:root[data-theme=dark] .obs li b{color:var(--mint)}:root[data-theme=light] .obs li b{color:var(--green)}
+.f23{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+@media(max-width:900px){.f23{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="build">
+  <div class="wrap">
+    <h3 class="sec">How the dataset was built</h3>
+    <p class="lede">The entries cover several varieties of Sinhala, from technical Ayurvedic terms to Vedda words and classical verse, and 18 semantic categories grouped into five broad domains.</p>
+
+    <div class="f1">
+      <figure class="fg">
+        <div class="pic"><img src="images/fig1-entry-types-by-language-variety.png" width="2048" height="1190" loading="lazy" alt="Heatmap of the percentage of words, phrases, sentences, verses and passages within each language variety"></div>
+        <figcaption><b>Figure 1. Entry types within each language variety.</b> The percentage distribution of words, phrases, sentences, verses and passages within each language variety.</figcaption>
+      </figure>
+      <div class="obs">
+        <h4>Key observations</h4>
+        <ul>
+          <li><span>Technical Sinhala is mostly words and phrases</span><b>50.2% · 46.6%</b></li>
+          <li><span>Standard Sinhala is mainly phrases</span><b>55.9%</b></li>
+          <li><span>Vedda entries are mostly phrases</span><b>61.5%</b></li>
+          <li><span>Bintenne dialect entries are mostly phrases</span><b>69.3%</b></li>
+          <li><span>Classical Sinhala poetry is entirely verses</span><b>100%</b></li>
+          <li><span>Classical prose-order entries are passages and sentences</span><b>61.3% · 38.7%</b></li>
+          <li><span>Regional folk usage is mainly single words</span><b>80.4%</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="f23">
+      <figure class="fg">
+        <div class="pic"><img src="images/fig2-semantic-categories-by-domain.png" width="2653" height="2470" loading="lazy" alt="Table of 18 dataset categories grouped into five domains, with the number of pairs in each"></div>
+        <figcaption><b>Figure 2. Semantic categories grouped by domain.</b> The 18 semantic categories are organised into five proposed broad domains, from specialised medical terminology to traditional, cultural and everyday vocabulary. This grouping supports domain-specific evaluation of LLMs, SLMs and other translation models.</figcaption>
+      </figure>
+      <figure class="fg">
+        <div class="pic"><img src="images/fig3-domain-distribution.png" width="2936" height="2220" loading="lazy" alt="Doughnut chart of the 4,280 translation pairs across five domains: health and medicine 41.4%, history, religion and culture 22.1%, language and literature 19.7%, nature, food and agriculture 10.5%, society and everyday life 6.2%"></div>
+        <figcaption><b>Figure 3. Distribution of translation pairs across domains.</b> Health and medicine is the largest domain (41.4%), followed by history, religion and culture (22.1%) and language and literature (19.7%). Nature, food and agriculture (10.5%) and society and everyday life (6.2%) add agricultural, environmental, social and everyday terminology, so results can be compared domain by domain.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ============================ EXAMPLES ============================ -->
 <style>
 #examples{background:var(--alt)}
