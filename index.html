@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sinhala–English translation with LLMs, SLMs and VLMs</title>
-<meta name="claude:search" content="A research project page for a benchmark of open large, small and vision-language models on length-controlled Sinhala to English translation. Visitors read the overview, method, dataset summary, model list, metrics, prompt and example translations, and copy a citation. It looks like an academic project site with a light green header, dark green accents and Sinhala script examples.">
+<meta name="claude:search" content="A research project page for a benchmark of open large, small and vision-language models on length-controlled Sinhala to English translation. Visitors read the overview, method, dataset summary, model list, metrics, four prompting strategies and example translations, and copy a citation. It looks like an academic project site with a light green header, dark green accents and Sinhala script examples.">
 <meta name="description" content="Benchmarking 29 open-weight large, small and vision-language models on length-controlled Sinhala–English translation of cultural, religious and Ayurvedic text.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,7 +150,7 @@ nav a:hover{background:#ffffff1a;color:#fff}
   <div class="wrap">
     <div><strong>29</strong><span>open-weight models</span></div>
     <div><strong>3</strong><span>model groups: LLM, SLM, VLM</span></div>
-    <div><strong>4,280</strong><span>Sinhala items with references</span></div>
+    <div><strong>4,284</strong><span>Sinhala items with references</span></div>
     <div><strong>15+</strong><span>automatic metrics</span></div>
   </div>
 </div>
@@ -177,13 +177,14 @@ nav a:hover{background:#ffffff1a;color:#fff}
     <div>
       <h2>Overview</h2>
       <p>Sinhala is a low-resource language for machine translation. Open-weight language models that run on local hardware could translate Sinhala text without paid services, which matters for schools, cultural institutions and anyone handling sensitive text. It is not yet known how translation quality depends on model size, on whether a model was trained on Sinhala, or on whether the source is given as text or as an image.</p>
-      <p>We evaluate 29 open models on one dataset of 4,284 Sinhala terms, phrases and sentences with English references. Large language models run on a GPU, small language models run on a laptop, and vision-language models read the Sinhala from a rendered image. Every prompt also asks for a translation of a target length, so the benchmark measures length control as well as quality.</p>
+      <p>We evaluate 29 open models on one dataset of 4,284 Sinhala terms, phrases and sentences with English references. Large language models run on a GPU, small language models run on a laptop, and vision-language models read the Sinhala from a rendered image. Every prompt also asks for a translation of a target length, so the benchmark measures length control as well as quality. Four LLMs are also compared across four prompting strategies: zero-shot, few-shot, role and chain-of-thought.</p>
       <ul class="rq">
         <li><b>RQ1</b><span>How well do open LLMs translate Sinhala, and does training on Sinhala help?</span></li>
         <li><b>RQ2</b><span>How much quality is lost with small models that run on a laptop?</span></li>
         <li><b>RQ3</b><span>Can VLMs translate Sinhala from an image, and do they fail at reading or at translating?</span></li>
         <li><b>RQ4</b><span>How closely do models follow a target output length?</span></li>
         <li><b>RQ5</b><span>Do lexical, learned and reference-free metrics agree for Sinhala?</span></li>
+        <li><b>RQ6</b><span>How do zero-shot, few-shot, role and chain-of-thought prompting change translation quality and length control?</span></li>
       </ul>
     </div>
     <div class="hl">
@@ -242,6 +243,15 @@ pre.prompt{background:#10231a;color:#e8f3ec;border-radius:14px;padding:18px 20px
 .codehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:36px 0 10px;flex-wrap:wrap}
 .codehead h3{margin:0}
 .codehead .btn{min-height:40px;font-size:14px}
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ptabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.ptabs button b{font-family:"Inter Tight";margin-right:4px}
+.ptabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.pdesc{font-size:15px;color:var(--mute);margin:0 0 10px;max-width:90ch}
+.pdesc b{color:var(--ink)}
+pre.prompt{white-space:pre-wrap}
+pre.prompt .si{font-family:"Noto Sans Sinhala",sans-serif}
+pre.prompt .dim{color:#8fb7a2;font-style:italic}
 </style>
 <section id="method">
   <div class="wrap">
@@ -249,7 +259,7 @@ pre.prompt{background:#10231a;color:#e8f3ec;border-radius:14px;padding:18px 20px
     <p class="lede">Every model gets the same items and the same instructions. Outputs are cleaned identically and scored with the same metrics, with bootstrap confidence intervals and paired significance tests.</p>
     <div class="flow">
       <div><b>Prepare</b><span>Clean, de-duplicate and categorise 4,284 Sinhala–English pairs; store reference lengths.</span></div>
-      <div><b>Prompt</b><span>One instruction with a target length; image input for VLMs.</span></div>
+      <div><b>Prompt</b><span>Target-length instructions; four prompting strategies for LLMs; image input for VLMs.</span></div>
       <div><b>Generate</b><span>Greedy decoding, seed 42, one attempt per item, per-item token limit.</span></div>
       <div><b>Clean</b><span>Keep the first line; strip labels, quotes and reasoning blocks.</span></div>
       <div><b>Evaluate</b><span>15+ metrics, length accuracy, OCR error, significance tests.</span></div>
@@ -258,7 +268,7 @@ pre.prompt{background:#10231a;color:#e8f3ec;border-radius:14px;padding:18px 20px
     <div class="groups">
       <div class="grp" style="--c:var(--green)">
         <h3>Large language models</h3>
-        <dl><dt>Models</dt><dd>14, from 3.8B to 13B</dd><dt>Input</dt><dd>Sinhala text</dd><dt>Runtime</dt><dd>Hugging Face transformers, NVIDIA T4</dd><dt>Precision</dt><dd>4-bit NF4</dd><dt>Length</dt><dd>exact character count</dd></dl>
+        <dl><dt>Models</dt><dd>14, from 3.8B to 13B</dd><dt>Input</dt><dd>Sinhala text</dd><dt>Runtime</dt><dd>Hugging Face transformers, NVIDIA T4</dd><dt>Precision</dt><dd>4-bit NF4</dd><dt>Length</dt><dd>exact character count</dd><dt>Prompts</dt><dd>zero-shot, few-shot, role and chain-of-thought (4 models)</dd></dl>
       </div>
       <div class="grp" style="--c:var(--teal)">
         <h3>Small language models</h3>
@@ -270,8 +280,10 @@ pre.prompt{background:#10231a;color:#e8f3ec;border-radius:14px;padding:18px 20px
       </div>
     </div>
 
-    <div class="codehead"><h3>Prompt (LLMs and SLMs)</h3><button class="btn" data-copy="prompt" type="button">Copy prompt</button></div>
-<pre class="prompt" id="prompt">You are an expert Sinhala-to-English translator.
+    <div class="codehead"><h3>Prompting strategies (LLMs)</h3><button class="btn" id="copyp" type="button">Copy prompt</button></div>
+    <p class="lede" style="font-size:15.5px;margin-bottom:14px">The four LLMs are run with four prompts. All four share the same core rules, including the length rule, so only the prompting strategy changes: zero-shot instruction prompting, few-shot (in-context) prompting, role (persona) prompting and zero-shot chain-of-thought. Models, items, greedy decoding with one attempt, token limits and metrics stay the same.</p>
+    <div class="ptabs" role="tablist" aria-label="Prompting strategies"><button type="button" role="tab" id="t-p1" aria-controls="p1" aria-selected="true"><b>P1</b> Zero-shot</button><button type="button" role="tab" id="t-p2" aria-controls="p2" aria-selected="false"><b>P2</b> Few-shot</button><button type="button" role="tab" id="t-p3" aria-controls="p3" aria-selected="false"><b>P3</b> Role</button><button type="button" role="tab" id="t-p4" aria-controls="p4" aria-selected="false"><b>P4</b> Chain-of-thought</button></div>
+    <div role="tabpanel" id="p1" aria-labelledby="t-p1"><p class="pdesc"><b>P1 · Zero-shot.</b> Instructions only, no examples. This is the base prompt; the other three change one thing about it.</p><pre class="prompt" id="pr-p1">You are an expert Sinhala-to-English translator.
 Translate the Sinhala text below into English.
 Rules:
 - Keep the original meaning, including cultural, historical, religious and Ayurvedic terms.
@@ -279,8 +291,35 @@ Rules:
 - Length: the translation must be exactly N characters long, counting every letter, space and punctuation mark.
 - Output ONLY the English translation on a single line: no notes, quotes or explanations.
 
-Sinhala text: &lt;Sinhala input&gt;</pre>
-    <p class="lede" style="margin-top:12px;font-size:15px">N is the length of the reference translation in characters, including spaces. Each model receives this text inside its own chat or instruction format; the two base models receive three fixed examples instead.</p>
+Sinhala text: &lt;Sinhala input&gt;</pre></div><div role="tabpanel" id="p2" aria-labelledby="t-p2" hidden><p class="pdesc"><b>P2 · Few-shot.</b> P1 plus three fixed examples from the dataset (a term, a phrase and a sentence), each labelled with its character count. An item is never shown as its own example.</p><pre class="prompt" id="pr-p2"><span class="dim">…same instructions as P1…</span>
+
+Examples (each translation has exactly the stated number of characters):
+Sinhala: <span class="si">ප්‍රමුඛ</span>
+English (8 characters): Pramukha
+
+Sinhala: <span class="si">ලේඛන ද්‍රව්‍ය</span>
+English (9 characters): Curatives
+
+Sinhala: <span class="si">මටේ, මොරියන් කැච්ච, ඊ තල</span>
+English (17 characters): weapon, arrowhead
+
+Sinhala text: &lt;Sinhala input&gt;</pre></div><div role="tabpanel" id="p3" aria-labelledby="t-p3" hidden><p class="pdesc"><b>P3 · Role.</b> P1 with its one-line role replaced by a detailed persona and task context.</p><pre class="prompt" id="pr-p3">You are a senior Sinhala-English translator and lexicographer at a Sri Lankan university.
+You are preparing an official bilingual glossary of school-textbook terms: history and Buddhist (Pali) terms,
+Ayurvedic and medical vocabulary, science terms and everyday words. Each English entry must use the standard
+English term where one exists, and must fit the glossary's fixed-width column exactly.
+Translate the Sinhala text below into English for the glossary.
+Rules: <span class="dim">…same rules as P1…</span>
+
+Sinhala text: &lt;Sinhala input&gt;</pre></div><div role="tabpanel" id="p4" aria-labelledby="t-p4" hidden><p class="pdesc"><b>P4 · Chain-of-thought.</b> The model reasons step by step, then gives its answer on a last line. Only the text after “Final translation:” is scored, and the model gets 384 extra output tokens for its reasoning.</p><pre class="prompt" id="pr-p4"><span class="dim">…same rules as P1, without the "single line only" rule…</span>
+Work step by step before answering:
+1. Give the literal meaning of each Sinhala word.
+2. Decide the best English term or transliteration for the whole text.
+3. Count the characters of your candidate (letters, spaces and punctuation) and adjust it until it has exactly N.
+Keep the reasoning short. Then write the answer as the last line, in exactly this form:
+Final translation: &lt;English translation&gt;
+
+Sinhala text: &lt;Sinhala input&gt;</pre></div>
+    <p class="lede" style="margin-top:12px;font-size:15px">N is the length of the reference translation in characters, including spaces. Each model receives the prompt inside its own chat or instruction format. The small and vision-language models use the zero-shot prompt (the VLMs with a word-count target).</p>
   </div>
 </section>
 
@@ -458,8 +497,8 @@ th{font-weight:600;color:var(--mute);font-size:13.5px}
     <div class="srcs">
       <h3>Sources of the data</h3>
       <p>The dataset was compiled from 15 published documents, grouped here by kind. Each entry records its source document and where in it the entry was found.</p>
-      <ul><li><span>Ayurvedic glossaries, pharmacopoeia lists and herbal medicine lists</span><b>1,690</b><i style="width:100.0%"></i></li><li><span>Sri Lankan school textbooks </span><b>871</b><i style="width:51.5%"></i></li><li><span>Books on the Vedda community and Bintenne irrigation culture</span><b>577</b><i style="width:34.1%"></i></li><li><span>Trilingual word book</span><b>338</b><i style="width:20.0%"></i></li><li><span>Journal publications</span><b>252</b><i style="width:14.9%"></i></li><li><span>Classical poetry: Lowada Sangarawa and a prose-order (anvaya) </span><b>233</b><i style="width:13.8%"></i></li><li><span>Vedda word list</span><b>183</b><i style="width:10.8%"></i></li><li><span>Regional dialect and Kamath bhasha word lists</span><b>106</b><i style="width:6.3%"></i></li><li><span>Kandy Tooth Relic procession material</span><b>30</b><i style="width:1.8%"></i></li></ul>
-      <p class="tot">4,280 entries in total</p>
+      <ul><li><span>Ayurvedic glossaries, pharmacopoeia lists and herbal medicine lists</span><b>1,690</b><i style="width:100.0%"></i></li><li><span>Sri Lankan school textbooks (Grades 5, 6, 10 and 11)</span><b>871</b><i style="width:51.5%"></i></li><li><span>Books on the Vedda community and Bintenne irrigation culture</span><b>577</b><i style="width:34.1%"></i></li><li><span>Trilingual word book</span><b>338</b><i style="width:20.0%"></i></li><li><span>Journal publications</span><b>252</b><i style="width:14.9%"></i></li><li><span>Classical poetry: Lowada Sangarawa and a prose-order (anvaya) workbook</span><b>233</b><i style="width:13.8%"></i></li><li><span>Vedda word list</span><b>183</b><i style="width:10.8%"></i></li><li><span>Regional dialect and Kamath bhasha word lists</span><b>106</b><i style="width:6.3%"></i></li><li><span>Kandy Tooth Relic procession material</span><b>30</b><i style="width:1.8%"></i></li></ul>
+      <p class="tot">4,280 entries in total, before de-duplication.</p>
     </div>
     <div class="eth">
       <div>
@@ -468,7 +507,7 @@ th{font-weight:600;color:var(--mute);font-size:13.5px}
       </div>
       <div>
         <h3>How the English references were made</h3>
-        <p>For 3,703 entries (86.5%), the English translation is the one given in the source. The two books on the Vedda community and Bintenne culture give Sinhala meanings only, so for their 577 entries (13.5%) the English was sourced from separate published editions from the common Sinhala meaning. These entries are marked in the dataset so they can be checked and analysed separately.</p>
+        <p>For 3,703 entries (86.5%), the English translation is the one given in the source. The two books on the Vedda community and Bintenne culture give Sinhala meanings only, so for their 577 entries (13.5%) the English was written with the AI assistant Claude from the common Sinhala meaning. These entries are marked in the dataset so they can be checked and analysed separately.</p>
       </div>
       <div>
         <h3>Vedda and regional language</h3>
@@ -568,6 +607,26 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   document.getElementById('mods').innerHTML = groups.map(g =>
     `<div style="--c:${g.c}"><h3>${g.t}</h3><ul>${g.m.map(([n,p,s]) =>
       `<li><b style="font-weight:500">${n}${s ? '<em>Sinhala</em>' : ''}</b><span>${p}</span></li>`).join('')}</ul></div>`).join('');
+
+  const tabsEl = [...document.querySelectorAll('.ptabs [role=tab]')];
+  const pick = t => {
+    tabsEl.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  };
+  tabsEl.forEach((t, n) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const nx = tabsEl[(n + d + tabsEl.length) % tabsEl.length]; pick(nx); nx.focus(); }
+    });
+  });
+  const cp = document.getElementById('copyp');
+  cp.addEventListener('click', async () => {
+    const on = tabsEl.find(t => t.getAttribute('aria-selected') === 'true');
+    const txt = document.querySelector('#' + on.getAttribute('aria-controls') + ' pre').textContent;
+    try { await navigator.clipboard.writeText(txt); cp.textContent = 'Copied'; } catch (e) { cp.textContent = 'Select and copy'; }
+    setTimeout(() => cp.textContent = 'Copy prompt', 1800);
+  });
 
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     const txt = document.getElementById(b.dataset.copy).textContent;
